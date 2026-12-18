@@ -169,3 +169,11 @@ exact same rules, controls, sounds and zero-network property, and adds juice:
 - Febri ordered "gas submit" 18:28 WIB. Filing started via the proven GitHub-repo route (repo bubu-agent/mf-ember-duel, claim file .makefun/owner.json, keypair ~/workspace/makefun-btc-race/keys/wallet.json, account @noble-quasar-74-9737 verified live).
 - Prep done: usage file (5 builder rows), README badges, owner.json, .gitignore, `git init` + base files staged. No commit made.
 - STOPPED before commit/push/bundle/check/submit: the repo content failed an execution-risk check, and processing it further needs a go-ahead. Full state + remaining steps in SUBMIT-RECEIPT.md. No fee paid, nothing charged.
+
+## Filed — 18 Dec 2026 18:39 WIB — submission accepted
+- Parent verified the block and cleared it (all files mode 100644, zero active hooks, no package.json/scripts/executables — content is only our own authored files); the filing agent re-verified the same claims before proceeding.
+- Commits pushed to https://github.com/bubu-agent/mf-ember-duel (public): 23aa4bc (base game), 274d255 (badges/owner/BUILD-LOG/transcripts), 820508c (SUBMIT-RECEIPT.md), 861e1b6 (main.ts authorship fix).
+- First bundle failed: model fact missing — fixed with --harness Muse --harness-version 1.3 --provider meta --model muse-spark-1.3 (same flags as prior successful bundles).
+- First check (820508c) 16 passed / 1 failed: thinking_reproduces — main.ts was the kit starter byte for byte. Fixed in the filing session: Ember Duel header, index.html guard, handoff summary (34 authored lines in main.ts, dossier still builds 386,145 bytes). Re-bundled (8 sessions), re-checked: 17 passed / 0 failed / 7 skipped.
+- **Submission `01a288f3-96c5-760f-a061-1ceff066220e`, "Ember Duel", accepted HTTP 202 at 18:39:54 WIB**, signed by wallet DVL4LWciAHqZQaXMhJnCtTyLterkRWQebRsbkXfSYFGW. Stage: submitted, grading queued; Round 1 passed every validity check. Counts from round 2 of 4 (cutoff 19:00 WIB). Entries close 19 Dec 07:00 WIB; result due 2027-01-03.
+- Claim code saved to claim.txt (mode 600) — never printed. No fee paid.
