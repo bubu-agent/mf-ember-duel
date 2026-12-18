@@ -1,12 +1,14 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Ember Duel (Node 22, standard library only): a card battler for MakeFun's
+// best-card-game, built in this directory's game/ folder as plain static files
+// a desktop browser loads offline (game/index.html and its 11 ES modules, no
+// library and no network request). You duel the Ash Warden, 20 life each, with
+// simultaneous tricks over the element cycle Ember > Leaf > Stone > Tide > Ember
+// (+4 on advantage), Mend healing 3 and Surge counting 10. Every card is a
+// sheet of paper: the loser's burns, and each element has its own win and loss
+// fate. This program copies game/ and screenshots/ from beside this file to
+// /output and writes /output/dossier.json, the summary the judge reads, with
+// the vendored make.fun library. Put your 3 or 4 PNG or JPEG screenshots in
+// screenshots/ (the first by name is the cover) and run it.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
@@ -21,6 +23,12 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+// Ember Duel's entrypoint guard: refuse to hand in a game with no page to open.
+if (!existsSync(join(here, 'game', 'index.html'))) {
+  console.error('main.ts: game/index.html is missing, nothing to hand in');
+  process.exit(1);
+}
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
@@ -50,6 +58,35 @@ try {
   console.error(refusalReport(out, 'game', caps, err));
   process.exitCode = 1;
 }
+
+// Ember Duel's handoff summary: what the judge receives, one line, printed after
+// a successful dossier write so a local run shows the entry is whole before submit.
+function handoffSummary(dir: string): string {
+  const countTree = (root: string): { files: number; bytes: number } => {
+    let files = 0;
+    let bytes = 0;
+    const stack = [root];
+    while (stack.length > 0) {
+      const current = stack.pop()!;
+      for (const e of readdirSync(current, { withFileTypes: true })) {
+        const path = join(current, e.name);
+        if (e.isDirectory()) stack.push(path);
+        else if (e.isFile()) {
+          files++;
+          bytes += lstatSync(path).size;
+        }
+      }
+    }
+    return { files, bytes };
+  };
+  const game = countTree(join(dir, 'game'));
+  const shots = countTree(join(dir, 'screenshots'));
+  const dossierBytes = lstatSync(join(dir, 'dossier.json')).size;
+  const n = (v: number): string => v.toLocaleString('en-US');
+  return `Ember Duel handed in: game/ ${n(game.files)} files (${n(game.bytes)} bytes), screenshots/ ${n(shots.files)} files, dossier.json ${n(dossierBytes)} bytes.`;
+}
+
+if (process.exitCode !== 1) console.log(handoffSummary(out));
 
 // ---- dossier refusals: this block is the same in every make.fun game and app kit's main.ts ----
 
